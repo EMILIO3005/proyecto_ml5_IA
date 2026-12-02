@@ -1,6 +1,7 @@
 let classifier;
 let img;
-
+let label = "";
+let confidence = "";
 let clasificando = false;
 
 // Cargar modelo
@@ -69,9 +70,9 @@ function gotResult(results) {
         return;
     }
 
-    let label = results[0].label;
+    label = results[0].label;
 
-    let confidence = nf(
+    confidence = nf(
         results[0].confidence * 100, 0, 2
     ) + "%";
 
