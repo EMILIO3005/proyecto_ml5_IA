@@ -1,71 +1,85 @@
+let classifier;
+let img;
 
-let clasificador = new p5((p) => {
+let clasificando = false;
 
-    let classifier;
-    let img;
-    let label = "";
-    let confidence = "";
-    let clasificando = false;
+// Cargar modelo
+async function setup() {
 
-    // Crear el canvas y cargar MobileNet
-    p.setup = async function() {
-        p.createCanvas(400, 400).parent("canvas-clasificador");
+    createCanvas(400, 400).parent("canvas-clasificador");
 
-        classifier = await ml5.imageClassifier("MobileNet");
+    background(240);
+    textAlign(CENTER, CENTER);
+    textSize(18);
+    fill(80);
+    text("Selecciona una imagen", width / 2, height / 2);
 
-        console.log("Modelo MobileNet cargado");
-    };
+    classifier = await ml5.imageClassifier("MobileNet");
 
-    // Seleccionar una imagen
-    window.seleccionarImagen = async function(nombre) {
+    console.log("Modelo MobileNet cargado");
+}
 
-        if (clasificando) return;
-        if (!classifier) return;
+// Seleccionar imagen
+function seleccionarImagen(nombre) {
 
-        clasificando = true;
+    if (!classifier || clasificando) return;
 
-        console.log("Imagen seleccionada:", nombre);
+    clasificando = true;
 
-        img = await new Promise((resolve, reject) => {
-            p.loadImage(
-                "img/" + nombre,
-                imagen => resolve(imagen),
-                error => reject(error)
-            );
-        });
+    document.getElementById("label").textContent =
+        "Identificación: Analizando...";
 
-        label = "";
-        confidence = "";
+    document.getElementById("confidence").textContent =
+        "Confianza: --";
 
-        document.getElementById("label").textContent =
-            "Identificación: Analizando...";
+    img = loadImage(
+        "../img/" + nombre,
 
-        document.getElementById("confidence").textContent =
-            "Confianza: --";
+        function(imagen) {
 
-        p.background(240);
-        p.image(img, 0, 0, p.width, p.height);
+            img = imagen;
 
-        classifier.classify(img, gotResult);
-    };
+            console.log("Imagen cargada:", img.width, img.height);
 
-    // Recibir el resultado de MobileNet
-    function gotResult(results) {
+            background(240);
+            image(img, 0, 0, width, height);
 
-        console.log(results);
+            classifier.classify(img, gotResult);
+        },
 
-        label = results[0].label;
+        function(error) {
 
-        confidence =
-            p.nf(results[0].confidence * 100, 0, 2) + "%";
+            console.error("Error al cargar imagen:", error);
 
-        document.getElementById("label").textContent =
-            "Identificación: " + label;
+            document.getElementById("label").textContent =
+                "Identificación: Error al cargar imagen";
 
-        document.getElementById("confidence").textContent =
-            "Confianza: " + confidence;
+            clasificando = false;
+        }
+    );
+}
 
+// Recibir resultado
+function gotResult(results) {
+
+    console.log(results);
+
+    if (!results || results.length === 0) {
         clasificando = false;
+        return;
     }
 
-});
+    let label = results[0].label;
+
+    let confidence = nf(
+        results[0].confidence * 100, 0, 2
+    ) + "%";
+
+    document.getElementById("label").textContent =
+        "Identificación: " + label;
+
+    document.getElementById("confidence").textContent =
+        "Confianza: " + confidence;
+
+    clasificando = false;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador de imágenes</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/clasificador.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <a href="../index.html" class="volver">
+                <i class="bi bi-arrow-left"></i> Volver al inicio
+            </a>
+            <h1><i class="bi bi-images"></i> Clasificador de imágenes</h1>
+            <p>Reconocimiento de imágenes mediante inteligencia artificial</p>
+        </div>
+    </header>
+
+    <main class="contenedor contenido">
+
+        <section class="panel">
+            <h2>Selecciona una imagen</h2>
+            <p>Elige una de las siguientes imágenes para analizarla.</p>
+
+            <div class="miniaturas">
+                <img src="../img/imagen1.png" onclick="seleccionarImagen('imagen1.png')" alt="Perro">
+                <img src="../img/imagen2.jpg" onclick="seleccionarImagen('imagen2.jpg')" alt="Gato">
+                <img src="../img/imagen3.jpg" onclick="seleccionarImagen('imagen3.jpg')" alt="Automóvil">
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Imagen seleccionada</h2>
+
+            <div id="canvas-clasificador"></div>
+
+            <div class="resultados">
+                <p id="label">Identificación: --</p>
+                <p id="confidence">Confianza: --</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto académico desarrollado con p5.js y ml5.js</p>
+    </footer>
+
+    <script src="../js/clasificador.js"></script>
+</body>
+</html>

@@ -1,96 +1,34 @@
-#rostro {
-    padding: 25px;
-    color: #1f2937;
-}
 
-#rostro h2 {
-    font-size: 25px;
-    font-weight: 700;
-    color: #123b70;
-    margin-bottom: 10px;
-}
+:root { --primario: #123b70; --secundario: #1d56a5; --fondo: #f4f6fa; }
 
-#rostro > p {
-    color: #64748b;
-    font-size: 15px;
-    margin-bottom: 25px;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* Selector de partes del rostro */
+body { min-height: 100vh; display: flex; flex-direction: column; font-family: Arial, sans-serif; color: #263445; background: var(--fondo); }
 
-#rostro .opciones-rostro {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-    padding: 18px 20px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-}
+.contenedor { width: 90%; max-width: 1100px; margin: auto; }
 
-#rostro .opciones-rostro label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #334155;
-}
+.encabezado { padding: 30px 0; color: white; background: linear-gradient(120deg, var(--primario), var(--secundario)); }
+.volver { display: inline-block; margin-bottom: 18px; color: white; text-decoration: none; }
+.encabezado h1 { margin-bottom: 8px; font-size: 30px; }
+.encabezado p { color: #ffffffd9; }
 
-#rostro .opciones-rostro select {
-    min-width: 200px;
-    padding: 10px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: #f8fafc;
-    color: #1e293b;
-    font-size: 14px;
-    cursor: pointer;
-    outline: none;
-}
+.contenido { padding: 35px 0; }
+.panel { padding: 25px; background: white; border-radius: 14px; box-shadow: 0 5px 18px #123b7012; }
+.panel h2 { margin-bottom: 10px; }
+.panel p { margin-bottom: 15px; color: #68778a; font-size: 14px; }
 
-#rostro .opciones-rostro select:focus {
-    border-color: #1d56a5;
-    box-shadow: 0 0 0 3px rgba(29, 86, 165, 0.12);
-}
+#tipo-rostro { width: 100%; max-width: 250px; margin: 10px 0 20px; padding: 12px; border: 1px solid #d5dce5; border-radius: 8px; font-size: 15px; }
 
-/* Contenedor de cámara */
+#canvas-rostro { display: flex; justify-content: center; overflow: hidden; margin-top: 15px; }
+#canvas-rostro canvas { display: block; max-width: 100%; height: auto !important; }
 
-#rostro #canvas-rostro {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-}
+.resultados { margin-top: 20px; padding: 15px; background: #eaf1fb; border-radius: 10px; }
+.resultados p { margin: 0; color: var(--primario); font-weight: bold; }
 
-#rostro #canvas-rostro canvas {
-    display: block;
-    max-width: 100%;
-    height: auto !important;
-    border-radius: 10px;
-    border: 2px solid #dbeafe;
-}
+.pie { margin-top: auto; padding: 20px; color: white; background: var(--primario); text-align: center; }
+.pie p { margin: 0; font-size: 13px; }
 
-
-@media (max-width: 600px) {
-
-    #rostro {
-        padding: 15px;
-    }
-
-    #rostro .opciones-rostro {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    #rostro .opciones-rostro select {
-        width: 100%;
-    }
-
-    #rostro #canvas-rostro {
-        padding: 10px;
-    }
+@media (max-width: 500px) {
+    .encabezado h1 { font-size: 24px; }
+    .panel { padding: 17px; }
 }

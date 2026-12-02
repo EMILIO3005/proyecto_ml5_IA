@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtro dinámico</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/filtro.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <a href="../index.html" class="volver">
+                <i class="bi bi-arrow-left"></i> Volver al inicio
+            </a>
+            <h1><i class="bi bi-emoji-smile"></i> Filtro dinámico</h1>
+            <p>Aplicación de efectos visuales mediante inteligencia artificial</p>
+        </div>
+    </header>
+
+    <main class="contenedor contenido">
+
+        <section class="panel">
+            <h2>Filtro de lentes</h2>
+            <p>Coloca tu rostro frente a la cámara y activa el filtro.</p>
+
+            <div class="controles">
+                <button id="btnFiltro" onclick="alternarFiltro()">
+                    <i class="bi bi-eye"></i> Activar filtro
+                </button>
+                <label for="colorFiltro">Color del filtro:</label>
+                <input type="color" id="colorFiltro" value="#0096ff">
+            </div>
+            <div id="canvas-filtro"></div>
+            <div class="resultados">
+                <p id="estado">Cargando modelo...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto académico desarrollado con p5.js y ml5.js</p>
+    </footer>
+
+    <script src="../js/filtro.js"></script>
+</body>
+</html>

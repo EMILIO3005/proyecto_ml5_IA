@@ -1,133 +1,131 @@
 
-let identificadorRostro = new p5((p) => {
+let faceMesh;
+let video;
+let faces = [];
 
-    let faceMesh;
-    let video;
-    let faces = [];
+let tipoRostro = "";
 
-    let tipoRostro = "";
+let options = {
+    maxFaces: 1,
+    refineLandmarks: false,
+    flipHorizontal: false
+};
 
-    let options = {
-        maxFaces: 1,
-        refineLandmarks: false,
-        flipHorizontal: false
-    };
+// Cargar modelo
+async function preload() {
 
-    // Cargar FaceMesh antes de ejecutar setup
-    p.preload = function() {
-        console.log("Cargando modelo FaceMesh...");
-        faceMesh = ml5.faceMesh(options);
-    };
+    console.log("Cargando modelo FaceMesh...");
 
-    // Configurar cámara y canvas
-    p.setup = function() {
+    faceMesh = await ml5.faceMesh(options);
 
-        let canvas = p.createCanvas(640, 480);
-        canvas.parent("canvas-rostro");
+    console.log("Modelo FaceMesh listo");
+}
 
-        console.log("Modelo FaceMesh listo");
+// Configurar cámara y canvas
+function setup() {
 
-        video = p.createCapture(p.VIDEO);
-        video.size(640, 480);
-        video.hide();
+    createCanvas(640, 480).parent("canvas-rostro");
 
-        //Obtener el selector
-        const selector = document.getElementById("tipo-rostro")
+    background(240);
 
-        tipoRostro = selector.value
+    video = createCapture(VIDEO);
+    video.size(640, 480);
+    video.hide();
 
-        selector.addEventListener("change", function() {
-            tipoRostro = this.value;
-            console.log("Parte seleccionada:", tipoRostro);
-        });
+    const selector = document.getElementById("tipo-rostro");
 
-        // Iniciar detección
-        faceMesh.detectStart(video, gotFaces);
-        };
+    tipoRostro = selector.value;
 
-    // Dibujar cámara y detecciones
-    
-    
-    p.draw = function() {
+    selector.addEventListener("change", function() {
+        tipoRostro = this.value;
+        console.log("Parte seleccionada:", tipoRostro);
+    });
 
-        if (!video) return;
+    faceMesh.detectStart(video, gotFaces);
+}
 
-        p.image(video, 0, 0, p.width, p.height);
+// Dibujar cámara y detecciones
+function draw() {
 
-        if (faces.length > 0) {
+    if (!video) return;
 
-            let face = faces[0];
+    image(video, 0, 0, width, height);
 
-            // OJOS: color azul
-            if (tipoRostro === "ojos") {
+    if (faces.length > 0) {
 
-                dibujarRectangulo(face.leftEye, 0, 150, 255);
-                dibujarRectangulo(face.rightEye, 0, 150, 255);
+        let face = faces[0];
 
-                if (face.leftEye) {
-                    drawPartsKeypoints(face.leftEye.keypoints, 0, 150, 255);
-                }
+        // OJOS: color azul
+        if (tipoRostro === "ojos") {
 
-                if (face.rightEye) {
-                    drawPartsKeypoints(face.rightEye.keypoints, 0, 150, 255);
-                }
+            dibujarRectangulo(face.leftEye, 0, 150, 255);
+            dibujarRectangulo(face.rightEye, 0, 150, 255);
+
+            if (face.leftEye) {
+                drawPartsKeypoints(face.leftEye.keypoints, 0, 150, 255);
             }
 
-            // BOCA: color rojo
-            if (tipoRostro === "boca" && face.lips) {
-                dibujarRectangulo(face.lips, 255, 50, 50);
-                drawPartsKeypoints(face.lips.keypoints, 255, 50, 50);
-            }
-
-            // ROSTRO: color verde
-            if (tipoRostro === "rostro") {
-                dibujarRectangulo(face.box, 0, 255, 0);
-                drawPartsKeypoints(face.keypoints, 0, 255, 0);
+            if (face.rightEye) {
+                drawPartsKeypoints(face.rightEye.keypoints, 0, 150, 255);
             }
         }
-    };
 
+        // BOCA: color rojo
+        if (tipoRostro === "boca" && face.lips) {
 
+            dibujarRectangulo(face.lips, 255, 50, 50);
 
-    // Dibujar rectángulos 
-    function dibujarRectangulo(parte, r, g, b) {
-
-        if (!parte) return;
-
-        p.fill(r, g, b);
-        p.stroke(0);
-        p.strokeWeight(1);
-
-        p.rect(
-            parte.x,
-            parte.y,
-            parte.width,
-            parte.height
-        );
-    }
-
-
-    // Dibujar puntos de referencia
-    function drawPartsKeypoints(puntos) {
-
-        if (!puntos || puntos.length === 0) return;
-
-        p.fill(0, 255, 0);
-        
-        for (let i = 0; i < puntos.length; i++) {
-            let punto = puntos[i];
-            p.circle(
-                punto.x,
-                punto.y,
-                5
-            );
+            drawPartsKeypoints(face.lips.keypoints, 255, 50, 50);
         }
+
+        // ROSTRO: color verde
+        if (tipoRostro === "rostro") {
+
+            dibujarRectangulo(face.box, 0, 255, 0);
+
+            drawPartsKeypoints(face.keypoints, 0, 255, 0);
+        }
+
+        document.getElementById("estado").textContent =
+            "Rostro detectado correctamente";
+
+    } else {
+
+        document.getElementById("estado").textContent =
+            "Buscando rostro...";
     }
+}
 
+// Dibujar rectángulos
+function dibujarRectangulo(parte, r, g, b) {
 
-    // Recibir resultados de FaceMesh
-    function gotFaces(results) {
-        faces = results;
+    if (!parte) return;
+
+    fill(r, g, b, 50);
+    stroke(r, g, b);
+    strokeWeight(2);
+
+    rect(parte.x, parte.y, parte.width, parte.height);
+}
+
+// Dibujar puntos de referencia
+function drawPartsKeypoints(puntos, r, g, b) {
+
+    if (!puntos || puntos.length === 0) return;
+
+    fill(r, g, b);
+    noStroke();
+
+    for (let i = 0; i < puntos.length; i++) {
+
+        let punto = puntos[i];
+
+        circle(punto.x, punto.y, 5);
     }
+}
 
-});
+// Recibir resultados de FaceMesh
+function gotFaces(results) {
+
+    faces = results;
+}

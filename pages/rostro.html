@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de rostro</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/rostro.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <a href="../index.html" class="volver">
+                <i class="bi bi-arrow-left"></i> Volver al inicio
+            </a>
+            <h1><i class="bi bi-person-bounding-box"></i> Detector de rostro</h1>
+            <p>Identificación de partes del rostro mediante inteligencia artificial</p>
+        </div>
+    </header>
+
+    <main class="contenedor contenido">
+
+        <section class="panel">
+            <h2>Detección facial</h2>
+            <p>Selecciona la parte del rostro que deseas identificar.</p>
+
+            <select id="tipo-rostro">
+                <option value="ojos">Ojos</option>
+                <option value="boca">Boca</option>
+                <option value="rostro">Rostro completo</option>
+            </select>
+
+            <div id="canvas-rostro"></div>
+
+            <div class="resultados">
+                <p id="estado">Cargando modelo...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto académico desarrollado con p5.js y ml5.js</p>
+    </footer>
+
+    <script src="../js/rostro.js"></script>
+</body>
+</html>
